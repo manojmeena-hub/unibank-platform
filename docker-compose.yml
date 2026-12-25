@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: unibank_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-unibank}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-unibank_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-unibank_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - unibank_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U unibank -d unibank_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  unibank_pgdata:

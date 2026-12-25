@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: unibank-demo-api
+    runtime: node
+    plan: free
+    rootDir: .
+    buildCommand: npm --workspace=apps/api install && npx prisma generate --schema=apps/api/prisma/schema.prisma && npm --workspace=apps/api run build
+    startCommand: node apps/api/dist/src/main.js
+    envVars:
+      - key: NODE_ENV
+        value: staging
+      - key: DEMO_NO_DB
+        value: "true"
+      - key: SKIP_DB_CONNECT
+        value: "true"
+      - key: BANK_INTEGRATION_MODE
+        value: DEMO
+      - key: API_PORT
+        value: "4000"
+      - key: CORS_ORIGIN
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: REFRESH_TOKEN_SECRET
+        generateValue: true
+      - key: COOKIE_SECRET
+        generateValue: true
+      - key: WEBHOOK_DEFAULT_SECRET
+        generateValue: true
